@@ -7,7 +7,192 @@
     <generator>Hugo -- gohugo.io</generator>
     <language>en-us</language>
     <copyright>2017 - {year}</copyright>
-    <lastBuildDate>Fri, 24 Jul 2026 08:57:09 +0800</lastBuildDate><atom:link href="http://www.jinhuaiyao.com/posts/index.xml" rel="self" type="application/rss+xml" />
+    <lastBuildDate>Fri, 11 Dec 2026 11:58:25 +0800</lastBuildDate><atom:link href="http://www.jinhuaiyao.com/posts/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>自动把摄像头录像，剪成小朋友的每日合集</title>
+      <link>http://www.jinhuaiyao.com/posts/automatically-turning-home-camera-footage-into-daily-highlight-reels-of-my-kid/</link>
+      <pubDate>Fri, 11 Dec 2026 11:58:25 +0800</pubDate>
+      
+      <guid>http://www.jinhuaiyao.com/posts/automatically-turning-home-camera-footage-into-daily-highlight-reels-of-my-kid/</guid>
+      <description>&lt;p&gt;昨天文章&lt;a href=&#34;https://www.jinhuaiyao.com/posts/what&#39;s-running-on-my-home-server-%E2%80%93-2026/&#34;&gt;我的家用服务器装了什么 - 2026&lt;/a&gt;里提到：&lt;/p&gt;
+&lt;p&gt;一个脚本 run_daily.sh 和 unifi-protect-backup 配合使用，把摄像头里小朋友前一天的的录像片段剪成 2 分钟合集，导入 Mac mini 照片 App。&lt;/p&gt;
+&lt;p&gt;这里详细描述一下。&lt;/p&gt;
+&lt;p&gt;家里客厅的 UniFi 摄像头每天会录下几百段“有人”的片段。&lt;/p&gt;
+&lt;p&gt;我想从里面找出有小朋友的时刻，每天生成片段合集，放进手机相册。&lt;/p&gt;
+&lt;p&gt;过几年再回看的时候就会感慨小朋友的变化与成长：&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;“原来那时候他是这样的！”&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;现在每天早上打开 iPhone 相册，都会有一段2分钟左右小朋友昨天的视频合集。全程自动化，不用手动操作。&lt;/p&gt;
+&lt;p&gt;整套流程只用到已有的设备，软件是免费开源的。&lt;strong&gt;不需要使用AI，不需要耗费token。&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src=&#34;https://img.jinhuaiyao.com/images/Xnip2026-12-11_11-14-30.jpg&#34; alt=&#34;&#34;&gt;&lt;/p&gt;
+&lt;p&gt;整个流程如下：&lt;/p&gt;
+&lt;p&gt;&lt;img src=&#34;https://img.jinhuaiyao.com/images/architecture.png&#34; alt=&#34;&#34;&gt;&lt;/p&gt;
+&lt;p&gt;代码和部署步骤上传到了Github了，需要的自取。&lt;/p&gt;
+&lt;p&gt;&lt;a href=&#34;https://github.com/jinhuaiyao/dengdeng-daily&#34;&gt;https://github.com/jinhuaiyao/dengdeng-daily&lt;/a&gt;&lt;/p&gt;
+</description>
+    </item>
+    
+    <item>
+      <title>我的家用服务器装了什么 - 2026</title>
+      <link>http://www.jinhuaiyao.com/posts/whats-running-on-my-home-server--2026/</link>
+      <pubDate>Thu, 10 Dec 2026 11:37:20 +0800</pubDate>
+      
+      <guid>http://www.jinhuaiyao.com/posts/whats-running-on-my-home-server--2026/</guid>
+      <description>&lt;p&gt;旧文家庭 &lt;a href=&#34;https://www.jinhuaiyao.com/posts/what-is-installed-on-my-home-server/&#34;&gt;NAS + 私有云，我的家用服务器装了什么&lt;/a&gt;写于 2025 年 7 月，一年后的今天记录一下有哪些变化。&lt;/p&gt;
+&lt;hr&gt;
+&lt;p&gt;系统和存储都没变。&lt;/p&gt;
+&lt;p&gt;系统：Ubuntu 24.04.2 LTS Server&lt;/p&gt;
+&lt;p&gt;存储：1T固态硬盘（系统和 /home），三块8T硬盘分别挂载为 data1、data2、backup&lt;/p&gt;
+&lt;p&gt;&lt;img src=&#34;https://img.jinhuaiyao.com/images/Xnip2026-12-10_10-07-15.jpg&#34; alt=&#34;&#34;&gt;&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Samba：局域网设备共享文件&lt;/strong&gt; 继续使用。&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Nginx + WebDAV：给 DEVONthink 和 Zotero 做同步&lt;/strong&gt; 不再使用，已经移除。&lt;/p&gt;
+&lt;hr&gt;
+&lt;p&gt;&lt;strong&gt;Docker 里的服务&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src=&#34;https://img.jinhuaiyao.com/images/Xnip2026-12-10_11-31-53.jpg&#34; alt=&#34;&#34;&gt;&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;保留&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;Nextcloud：私有云盘&lt;/p&gt;
+&lt;p&gt;MT-Photos：存家人的照片和视频&lt;/p&gt;
+&lt;p&gt;Gitea：托管代码和配置文件&lt;/p&gt;
+&lt;p&gt;Glances：监控服务器状态&lt;/p&gt;
+&lt;p&gt;Memos：临时记录零碎信息&lt;/p&gt;
+&lt;p&gt;Glance：自托管的信息仪表盘&lt;/p&gt;
+&lt;p&gt;Portainer：用图形界面管理Docker&lt;/p&gt;
+&lt;p&gt;Nginx Proxy Manager：反向代理，让内网也能用 HTTPS&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;移除&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;Immich&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;新增&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;wechat-mp-tools-mp&lt;/strong&gt; 公众号文章保存&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;protect-backup&lt;/strong&gt; UniFi Protect 摄像头录像自动备份&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Meilisearch + meili-search-web&lt;/strong&gt; 笔记全文搜索，为了解决 Notion 里中文搜索不给力的问题。&lt;/p&gt;
+&lt;p&gt;自托管的仪表盘现在是这样：&lt;/p&gt;
+&lt;p&gt;&lt;img src=&#34;https://img.jinhuaiyao.com/images/Xnip2026-12-10_11-02-30.jpg&#34; alt=&#34;&#34;&gt;&lt;/p&gt;
+&lt;hr&gt;
+&lt;p&gt;&lt;strong&gt;QEMU-KVM虚拟机&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;两个虚拟机：Ubuntu桌面版，Windows 10&lt;/p&gt;
+&lt;p&gt;不再使用，已经移除。&lt;/p&gt;
+&lt;hr&gt;
+&lt;p&gt;&lt;strong&gt;定时作业&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;全部的 cronjo b定时作业从 mac mini 迁移到此服务器上。&lt;/p&gt;
+&lt;p&gt;&lt;img src=&#34;https://img.jinhuaiyao.com/images/Xnip2026-12-10_10-02-59.jpg&#34; alt=&#34;&#34;&gt;&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;rsync&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;整个 data2/* 对拷到 backup 盘。&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;refresh_nextcloud.sh&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;用 nextcloudcmd 把 nextcloud 整个数据从 data1/nextcloud 同步到 data2/Nextcloud-ldr。&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;on_this_day.sh&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;生成“那年今日”回顾。&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;backup_crontab.sh&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;备份 crontab 自身。&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;upload_heatmap_data.sh&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;上传打卡/热力图数据。&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;sync-gitea.sh&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;备份所有 Gitea 仓库。&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;export_notion.sh&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;导出 Notion 数据库到本地。&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;backup_vps.sh&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;把 VPS 整机备份 tarball 备份到本地。&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;backup_apps.sh&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;打包各Docker配置/元数据成 tar.gz，后续会随着其他数据一并备份到飞牛。&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;port_alert.sh&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;从外部探测公网 ip 的特定端口是否开放，开着就 Bark 报警，防止自己临时使用后忘记关闭。&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;ck_screen_sharing_session.sh&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;查看 Mac mini 查屏幕共享有没有被人连，有连接就 Bark 报警。&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;r2_sync.sh&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;把 Cloudflare R2 的数据备份到本地。&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;backup-nextcloud-partial.sh&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;加密备份 Nextcloud 指定子目录，后续由飞牛备份套件上传到百度盘。&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;meilisearch/run_index.sh&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;Meilisearch 笔记增量索引。&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;nginx-proxy-manager-app-1 nginx -s reload&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;重载 NPM 的 nginx，让自动续期的 SSL 证书真正生效。&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;dengdeng-daily/run_daily.sh&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;和 protect-backup 配合使用，把小朋友前一天的摄像头里的片段剪成 2 分钟合集，导入 Mac mini 照片 App。&lt;/p&gt;
+&lt;p&gt;就这些。明年再来看。&lt;/p&gt;
+</description>
+    </item>
+    
+    <item>
+      <title>给小朋友的打卡系统，升了个级</title>
+      <link>http://www.jinhuaiyao.com/posts/leveling-up-my-kids-check-in-system/</link>
+      <pubDate>Wed, 09 Dec 2026 10:53:09 +0800</pubDate>
+      
+      <guid>http://www.jinhuaiyao.com/posts/leveling-up-my-kids-check-in-system/</guid>
+      <description>&lt;p&gt;之前有写到用了一个app来给小朋友打卡。&lt;a href=&#34;https://www.jinhuaiyao.com/posts/cater-to-ones-preferences/&#34;&gt;闲话 | 投其所好&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;有两个问题：&lt;/p&gt;
+&lt;p&gt;一是小朋友为了奖励会自己胡乱打卡一通，app 里没有家长审核的功能。&lt;/p&gt;
+&lt;p&gt;二是定制化不方便，缺少自己想要的功能。&lt;/p&gt;
+&lt;p&gt;拖了很久，上周终于和 Claude 展开几轮对话，实现一个满足自己需求的打卡系统。&lt;/p&gt;
+&lt;p&gt;部署到 VPS 上，小朋友用了几天，效果不错。&lt;/p&gt;
+&lt;p&gt;尤其是给朋友家也部署了一套后，两个小朋友每晚晒一下“星星”数量，比赛打卡，干劲十足。&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;简单介绍（AI 总结）：&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;给小学生用的每日打卡网站。孩子打卡，家长确认后才算数；确认后发星星，星星可以在「星星商店」兑换奖励。&lt;/p&gt;
+&lt;p&gt;自己部署在一台 VPS 上，手机、平板、电脑的浏览器都能用，可以「添加到主屏幕」当 App 用。&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;两种打卡方式&lt;/strong&gt;
+今日清单。
+两周打卡表：和纸质打卡表一样，可以打印A4空白表，或者带记录的表。&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;家长审核&lt;/strong&gt;
+通过或退回。退回要写原因，孩子可以重新打卡。
+撤销已经通过的打卡，星星会扣回。
+家长可以直接在打卡表上替孩子勾选，也可以补记以前的日子。&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;任务&lt;/strong&gt;
+分必做和选做，可以按星期几安排（比如踢球只在周末）。
+可以排序、编辑、删除，删除后历史记录仍然保留。&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;奖励&lt;/strong&gt;
+星星商店：兑换要家长同意，拒绝时自动退回星星。
+全勤奖、连续打卡奖、等级、勋章。
+家长可以手动加减星星。&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;周回顾和月回顾：&lt;/strong&gt; 完成率、和上期对比、每日图表、各任务完成率、家长寄语。&lt;/p&gt;
+&lt;p&gt;**多个孩子：**每个孩子可以设登录密码。&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;备份：&lt;/strong&gt; 每天自动备份数据库，也可以导出JSON。&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;安全&lt;/strong&gt;
+只有家长授权过的设备，才能看到孩子列表和孩子登录入口。
+密码用 scrypt 加盐存储，登录失败过多会被限速。
+写操作必须是 JSON 请求，用来防 CSRF；设置了 CSP 等安全响应头。
+零依赖：后端只用 Python 标准库和 SQLite，前端是原生 JS，不需要构建。&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;看几个效果图：&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src=&#34;https://img.jinhuaiyao.com/images/Xnip2026-12-09_09-25-02.jpg&#34; alt=&#34;&#34;&gt;
+&lt;img src=&#34;https://img.jinhuaiyao.com/images/Xnip2026-12-09_09-25-19.jpg&#34; alt=&#34;&#34;&gt;
+&lt;img src=&#34;https://img.jinhuaiyao.com/images/Xnip2026-12-09_09-25-45.jpg&#34; alt=&#34;&#34;&gt;
+&lt;img src=&#34;https://img.jinhuaiyao.com/images/Xnip2026-12-09_09-25-56.jpg&#34; alt=&#34;&#34;&gt;
+&lt;img src=&#34;https://img.jinhuaiyao.com/images/Xnip2026-12-09_09-26-02.jpg&#34; alt=&#34;&#34;&gt;
+&lt;img src=&#34;https://img.jinhuaiyao.com/images/Xnip2026-12-09_09-26-09.jpg&#34; alt=&#34;&#34;&gt;
+&lt;img src=&#34;https://img.jinhuaiyao.com/images/Xnip2026-12-09_09-27-40.jpg&#34; alt=&#34;&#34;&gt;
+&lt;img src=&#34;https://img.jinhuaiyao.com/images/Xnip2026-12-09_09-28-17.jpg&#34; alt=&#34;&#34;&gt;
+&lt;img src=&#34;https://img.jinhuaiyao.com/images/Xnip2026-12-09_09-28-22.jpg&#34; alt=&#34;&#34;&gt;
+&lt;img src=&#34;https://img.jinhuaiyao.com/images/Xnip2026-12-09_09-28-28.jpg&#34; alt=&#34;&#34;&gt;
+&lt;img src=&#34;https://img.jinhuaiyao.com/images/Xnip2026-12-09_09-28-46.jpg&#34; alt=&#34;&#34;&gt;&lt;/p&gt;
+&lt;p&gt;代码已经上传到github，自取。&lt;/p&gt;
+&lt;p&gt;&lt;a href=&#34;https://github.com/jinhuaiyao/kids-checkin&#34;&gt;https://github.com/jinhuaiyao/kids-checkin&lt;/a&gt;&lt;/p&gt;
+</description>
+    </item>
+    
+    <item>
+      <title>记录一次哭鼻子</title>
+      <link>http://www.jinhuaiyao.com/posts/notes-on-a-little-cry/</link>
+      <pubDate>Tue, 08 Dec 2026 10:57:23 +0800</pubDate>
+      
+      <guid>http://www.jinhuaiyao.com/posts/notes-on-a-little-cry/</guid>
+      <description>&lt;p&gt;昨晚等等需要完成线下英语课的课后作业。&lt;/p&gt;
+&lt;p&gt;他一直拖着不愿意去做，因为对他而言很难，超出他水平太多了。&lt;/p&gt;
+&lt;p&gt;他又一次哭鼻子。&lt;/p&gt;
+&lt;p&gt;还和他妈妈吵起来。&lt;/p&gt;
+&lt;p&gt;&lt;img src=&#34;https://img.jinhuaiyao.com/images/IMG_9417.jpg&#34; alt=&#34;&#34;&gt;&lt;/p&gt;
+&lt;p&gt;我赶紧从中斡旋。&lt;/p&gt;
+&lt;p&gt;先是一顿彩虹屁：&lt;/p&gt;
+&lt;p&gt;“这些单词爸爸 18 岁才学过，你才 9 岁，就学了！妈妈 35 岁还不会呢！比爸爸妈妈强太多了！”&lt;/p&gt;
+&lt;p&gt;二是让他平复，深呼吸几次。&lt;/p&gt;
+&lt;p&gt;三是和他一起分段完成，读一个打勾一个，他看到了进度，慢慢平静下来。&lt;/p&gt;
+&lt;p&gt;&lt;img src=&#34;https://img.jinhuaiyao.com/images/IMG_9416.jpg&#34; alt=&#34;&#34;&gt;&lt;/p&gt;
+&lt;p&gt;今早上学路上，左手打伞，右手牵他，把我能回忆起来的几个单词给他读一遍。&lt;/p&gt;
+&lt;p&gt;protect,collect,inspect。&lt;/p&gt;
+&lt;p&gt;然后诱惑他：“你知道现在学习这些难的单词有一个什么很大的好处？”&lt;/p&gt;
+&lt;p&gt;他就好奇。&lt;/p&gt;
+&lt;p&gt;“你现在学会了，以后到初中高中的时候再遇到这个单词你是不是就不用再去学习了？你就可以去玩了。”&lt;/p&gt;
+&lt;p&gt;“那也不是，还是要复习一下。”&lt;/p&gt;
+&lt;p&gt;“以后再遇到很难的知识先不要着急，我们一起想想办法看看怎么更容易地去学会。”&lt;/p&gt;
+&lt;p&gt;“好！”&lt;/p&gt;
+&lt;p&gt;美好的一天开始了。&lt;/p&gt;
+</description>
+    </item>
+    
     <item>
       <title>把跳绳变成一个日常操作</title>
       <link>http://www.jinhuaiyao.com/posts/make-jump-rope-a-daily-routine/</link>

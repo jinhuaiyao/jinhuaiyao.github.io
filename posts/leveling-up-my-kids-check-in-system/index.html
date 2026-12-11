@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en-us" class="scroll-smooth">
+    <head><meta charset="UTF-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>给小朋友的打卡系统，升了个级</title>
+<meta name="description" content="之前有写到用了一个app来给小朋友打卡。闲话 | 投其所好
+有两个问题：
+一是小朋友为了奖励会自己胡乱打卡一通，app 里没有家长审核的功能。
+二是定制化不方便，缺少自己想要的功能。
+拖了很久，上周终于和 Claude 展开几轮对话，实现一个满足自己需求的打卡系统。
+部署到 VPS 上，小朋友用了几天，效果不错。
+尤其是给朋友家也部署了一套后，两个小朋友每晚晒一下“星星”数量，比赛打卡，干劲十足。
+简单介绍（AI 总结）：">
+<link rel="canonical" href="http://www.jinhuaiyao.com/posts/leveling-up-my-kids-check-in-system/">
+<link rel="robots" href="/robots.txt" />
+
+<link rel="stylesheet" href="http://www.jinhuaiyao.com/css/app.min.c4fb5d1d37a7278dec35c95c5cec7493ee464a96974b357140dc61b5f0888822.css" integrity="sha256-xPtdHTenJ43sNclcXOx0k+5GSpaXSzVxQNxhtfCIiCI=" ></head>
+    <body class="max-w-screen-md px-10 mx-auto">
+        <header class="flex flex-col sm:flex-row items-center gap-5 sm:gap-10 pt-16 py-12">
+    
+
+<div class="flex-none w-20 h-20 rounded-full overflow-hidden">
+    <a href="http://www.jinhuaiyao.com/">
+        <img src="https://img.jinhuaiyao.com/images/profile-picture.jpg" width="80" height="80" alt="Huaiyao Jin">
+    </a>
+</div>
+
+    <div class="flex flex-col gap-5">
+    <a href="http://www.jinhuaiyao.com/">
+    
+    <h3 class="text-center sm:text-left text-4xl font-extrabold text-gray-800 ">Huaiyao Jin</h3>
+    
+</a>
+    <nav>
+    <ul class="flex flex-wrap justify-left uppercase text-sm  gap-3 text-gray-500 ">
+        
+        
+        <li class="hover:text-gray-500"><a href="/">首页</a></li>
+        
+        <li class="hover:text-gray-500"><a href="/posts">文章</a></li>
+        
+    </ul>
+</nav>
+    </div>
+</header>
+        <main id="content">
+<article class="flex flex-col gap-5">
+
+    <div class="fixed top-24 left-8 hidden lg:inline-block text-sm " >
+        
+    </div>
+
+
+    <header class="flex flex-col gap-1 mb-5">
+        <h2 class="text-xl leading-snug font-bold text-gray-900">给小朋友的打卡系统，升了个级</h2>
+
+        <div class="text-xs font-semibold text-gray-500 flex gap-3">
+        
+        
+<time datetime="2026-12-09 10:53:09 &#43;0800 &#43;08" title="2026-12-09 10:53:09 &#43;0800 &#43;08">
+    2026/12/09
+</time>
+        
+        
+        </div>
+    </header>
+    </article>
+
+
+
+    <section class="content text-base text-gray-800 mt-3">
+    <p>之前有写到用了一个app来给小朋友打卡。<a href="https://www.jinhuaiyao.com/posts/cater-to-ones-preferences/">闲话 | 投其所好</a></p>
+<p>有两个问题：</p>
+<p>一是小朋友为了奖励会自己胡乱打卡一通，app 里没有家长审核的功能。</p>
+<p>二是定制化不方便，缺少自己想要的功能。</p>
+<p>拖了很久，上周终于和 Claude 展开几轮对话，实现一个满足自己需求的打卡系统。</p>
+<p>部署到 VPS 上，小朋友用了几天，效果不错。</p>
+<p>尤其是给朋友家也部署了一套后，两个小朋友每晚晒一下“星星”数量，比赛打卡，干劲十足。</p>
+<p><strong>简单介绍（AI 总结）：</strong></p>
+<p>给小学生用的每日打卡网站。孩子打卡，家长确认后才算数；确认后发星星，星星可以在「星星商店」兑换奖励。</p>
+<p>自己部署在一台 VPS 上，手机、平板、电脑的浏览器都能用，可以「添加到主屏幕」当 App 用。</p>
+<p><strong>两种打卡方式</strong>
+今日清单。
+两周打卡表：和纸质打卡表一样，可以打印A4空白表，或者带记录的表。</p>
+<p><strong>家长审核</strong>
+通过或退回。退回要写原因，孩子可以重新打卡。
+撤销已经通过的打卡，星星会扣回。
+家长可以直接在打卡表上替孩子勾选，也可以补记以前的日子。</p>
+<p><strong>任务</strong>
+分必做和选做，可以按星期几安排（比如踢球只在周末）。
+可以排序、编辑、删除，删除后历史记录仍然保留。</p>
+<p><strong>奖励</strong>
+星星商店：兑换要家长同意，拒绝时自动退回星星。
+全勤奖、连续打卡奖、等级、勋章。
+家长可以手动加减星星。</p>
+<p><strong>周回顾和月回顾：</strong> 完成率、和上期对比、每日图表、各任务完成率、家长寄语。</p>
+<p>**多个孩子：**每个孩子可以设登录密码。</p>
+<p><strong>备份：</strong> 每天自动备份数据库，也可以导出JSON。</p>
+<p><strong>安全</strong>
+只有家长授权过的设备，才能看到孩子列表和孩子登录入口。
+密码用 scrypt 加盐存储，登录失败过多会被限速。
+写操作必须是 JSON 请求，用来防 CSRF；设置了 CSP 等安全响应头。
+零依赖：后端只用 Python 标准库和 SQLite，前端是原生 JS，不需要构建。</p>
+<p><strong>看几个效果图：</strong></p>
+<p><img src="https://img.jinhuaiyao.com/images/Xnip2026-12-09_09-25-02.jpg" alt="">
+<img src="https://img.jinhuaiyao.com/images/Xnip2026-12-09_09-25-19.jpg" alt="">
+<img src="https://img.jinhuaiyao.com/images/Xnip2026-12-09_09-25-45.jpg" alt="">
+<img src="https://img.jinhuaiyao.com/images/Xnip2026-12-09_09-25-56.jpg" alt="">
+<img src="https://img.jinhuaiyao.com/images/Xnip2026-12-09_09-26-02.jpg" alt="">
+<img src="https://img.jinhuaiyao.com/images/Xnip2026-12-09_09-26-09.jpg" alt="">
+<img src="https://img.jinhuaiyao.com/images/Xnip2026-12-09_09-27-40.jpg" alt="">
+<img src="https://img.jinhuaiyao.com/images/Xnip2026-12-09_09-28-17.jpg" alt="">
+<img src="https://img.jinhuaiyao.com/images/Xnip2026-12-09_09-28-22.jpg" alt="">
+<img src="https://img.jinhuaiyao.com/images/Xnip2026-12-09_09-28-28.jpg" alt="">
+<img src="https://img.jinhuaiyao.com/images/Xnip2026-12-09_09-28-46.jpg" alt=""></p>
+<p>代码已经上传到github，自取。</p>
+<p><a href="https://github.com/jinhuaiyao/kids-checkin">https://github.com/jinhuaiyao/kids-checkin</a></p>
+
+    </section>
+
+
+
+
+    
+
+
+    <footer>
+        
+
+
+    </footer>
+
+
+
+
+
+        </main>
+        <br><footer class="pt-5 pb-10 grid gap-3 sm:grid-cols-2">
+    <div class="text-xs font-semibold text-gray-500 order-2 sm:order-1 ">
+    © 2017 - 2026  
+</div>
+    <div class="text-xs font-semibold text-gray-500 order-1 sm:order-2">
+    <ul class="flex sm:justify-end gap-5">
+    
+    </ul>
+</div>
+</footer></body>
+</html>
